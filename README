@@ -1,0 +1,36 @@
+User manual for scripts related to NFIP claims clustering research
+
+
+1. nfip_claims_load.ipynb: loads NFIP data and converts to 3D yearly arrays in form of 'claims_single_all_'+str(year)+'.nc'.
+Also contains various checks and calculations concerning the fraction of claims included and eliminated for different reasons.
+
+2. nfip_policies_load.ipynb: similar, but for policies data. Output = 'nfip_policies_'+str(yrs[i])+'.nc'
+
+3. CLUSTERING_METHOD_6_HDBSCAN_whole_period.ipynb: multi-step clustering method based on HDBSCAN. Saves files as 'nfip_clusters_hdb_all_years.nc'. Other methods that were tested are in other scripts:
+    a. CLUSTERING_METHOD_1_DBSCAN_BINARY_DILATION.ipynb
+    b. CLUSTERING_METHOD_2_SMOOTHING_CONNECTED_COMPONENTS.ipynb
+    c. CLUSTERING_METHOD_3_SMOOTHING_CONNECTED_COMPONENTS_TWO_THRESHOLD.ipynb
+    d. CLUSTERING_METHOD_4_MULTICLUSTERING.ipynb
+    
+4. dataframe_convert.ipynb: calculates cluster characteristics and saves in form of 'clusters_main_attributes_single_clustering_aorc.csv'
+
+5. cluster_column_create.ipynb: goes back to the NFIP dataframe and adds a column for each claim for which cluster (if any) it corresponds to. 0 = claims not included in the initial clustering dataset (because not paid, etc.). -1 = claims that were included but not clustered.  Output = 'FimaNfipClaimsV2_CLUSTERED.csv'
+
+6. claims_weather_typing_DEF.ipynb: classifies claims based on (1) cluster majority weather type based on collocation and (2) in a second round, pure collocation if a majority of cluster claims do not fall into a weather type.  Output = 'clusters_wtypes_convection_front_5.nc', 'second_typing_indices.nc'
+
+7. what_makes_a_hypercluster_computations.ipynb: calculations of cluster characteristics - ivt, wind, etc. for use in models predicting what differentiates larger from smaller clusters.  
+
+WEATHER TYPING:
+    a. IBTrACS_storm_features_and_tc_field_define.ipynb: output = 'tc_'+str(year)+'.nc'
+    b. AR_field_define_and_collocation_wtyping.ipynb: output = 'era5v_ar_binary_daily_'+str(year)+'.nc'
+    c. era5_precip_download_and_convection_field_define.ipynb: output = 'era5_convection_measure_'+str(year)+'.nc'
+    d. fronts_data_process.ipynb: output = 'dlfronts_all_'+str(year)+'.nc'
+    e. grid_aorc_4km.ipynb: output = 'GRID_AORC_hourly_'+month_str+'.nc'
+    e. AORC_daily_convert.ipynb: output = 'aorc_daily_MAX[/MEAN]_'+str(year)+'.nc'
+    g. era5_sm_download.ipynb: output = era5_smvl1_'+year+'.nc'
+    
+The AR field comes from my previous paper about atmospheric rivers ("The changing nature of atmospheric rivers") and is based on ERA5 data with a spatially variable 90th percentile IVT threshold bounded by 50 kg m-1 s-1 and 300 kg m-1 s-1.  The AR data is linked at the end of that paper.
+
+THEN: scripts with figures/tables in the title correspond to the obvious figures/tables.  These are better annotated within the script.
+
+-Lexi Henny
